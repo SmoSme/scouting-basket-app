@@ -1,0 +1,13 @@
+# Isolate local-only Python/Streamlit artifacts from Vercel frontend builds
+scripts/python/
+.venv/
+__pycache__/
+*.pyc
+requirements.txt
+pyproject.toml
+uv.lock
+
+# Local test artifacts
+test-results/
+playwright-report/
+blob-report/
