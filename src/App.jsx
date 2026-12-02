@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Activity } from 'lucide-react';
 import Navbar from './components/Navbar';
+import AdminAuthGate from './components/AdminAuthGate';
 import LiveGame from './pages/LiveGame';
 import Archive from './pages/Archive';
 import SeasonTrends from './pages/SeasonTrends';
@@ -1370,112 +1371,114 @@ export default function App() {
   const plusMinusMap = calculatePlusMinus(events, startingOnCourtNums, activeRoster);
 
   return (
-    <BrowserRouter>
-      <div className="h-screen h-[100dvh] w-screen overflow-hidden flex flex-col bg-[#F4F6F8] text-[#022D32]">
-        {/* Toast Notification */}
-        {toastMsg && (
-          <div className="fixed top-4 right-4 z-[9999] bg-[#022D32] text-white font-bold px-4 py-2.5 rounded-xl shadow-2xl border-2 border-[#0CA17A] flex items-center gap-2.5 text-xs animate-fade-in">
-            <span className="w-2 h-2 rounded-full bg-[#0CA17A] animate-ping" />
-            <Activity className="w-4 h-4 text-[#0CA17A]" />
-            <span>{toastMsg}</span>
-          </div>
-        )}
+    <AdminAuthGate>
+      <BrowserRouter>
+        <div className="h-screen h-[100dvh] w-screen overflow-hidden flex flex-col bg-[#F4F6F8] text-[#022D32]">
+          {/* Toast Notification */}
+          {toastMsg && (
+            <div className="fixed top-4 right-4 z-[9999] bg-[#022D32] text-white font-bold px-4 py-2.5 rounded-xl shadow-2xl border-2 border-[#0CA17A] flex items-center gap-2.5 text-xs animate-fade-in">
+              <span className="w-2 h-2 rounded-full bg-[#0CA17A] animate-ping" />
+              <Activity className="w-4 h-4 text-[#0CA17A]" />
+              <span>{toastMsg}</span>
+            </div>
+          )}
 
-        {/* Global Navigation Header */}
-        <Navbar
-          isOnline={isOnline}
-          offlineQueueCount={offlineQueueCount}
-          onManualSync={handleManualSync}
-          gameSession={gameSession}
-          onEditGameSession={() => { if (IS_ADMIN_MODE) setShowSessionModal(true); }}
-          onToggleRosterModal={() => { if (IS_ADMIN_MODE) setShowRosterModal(!showRosterModal); }}
-        />
+          {/* Global Navigation Header */}
+          <Navbar
+            isOnline={isOnline}
+            offlineQueueCount={offlineQueueCount}
+            onManualSync={handleManualSync}
+            gameSession={gameSession}
+            onEditGameSession={() => { if (IS_ADMIN_MODE) setShowSessionModal(true); }}
+            onToggleRosterModal={() => { if (IS_ADMIN_MODE) setShowRosterModal(!showRosterModal); }}
+          />
 
-        {/* Routes */}
-        <Routes>
-          <Route
-            path="/"
-            element={
-              IS_PUBLIC_MODE ? (
-                <Navigate to="/trends" replace />
-              ) : (
-                <LiveGame
-                  gameSession={gameSession}
-                  setGameSession={setGameSession}
-                  matchId={currentMatchId}
-                  setMatchId={setCurrentMatchId}
-                  onStartNewMatchSession={handleStartNewMatchSession}
-                  events={events}
-                  setEvents={setEvents}
-                  masterRoster={masterRoster}
-                  setMasterRoster={updateMasterRoster}
-                  roster={activeRoster}
-                  setRoster={updateActiveRoster}
-                  onCourtPlayerNums={onCourtPlayerNums}
-                  setOnCourtPlayerNums={updateOnCourtPlayerNums}
-                  handleSwapSubstitution={handleSwapSubstitution}
-                  selectedPlayer={selectedPlayer}
-                  setSelectedPlayer={setSelectedPlayer}
-                  selectedZoneKey={selectedZoneKey}
-                  setSelectedZoneKey={setSelectedZoneKey}
-                  currentQuarter={currentQuarter}
-                  setCurrentQuarter={setCurrentQuarter}
-                  showRosterModal={showRosterModal}
-                  setShowRosterModal={setShowRosterModal}
-                  showSessionModal={showSessionModal}
-                  setShowSessionModal={setShowSessionModal}
-                  dispatchAction={dispatchAction}
-                  dispatchMultipleActions={dispatchMultipleActions}
-                  dispatchOpponentScore={dispatchOpponentScore}
-                  dispatchOpponentShot={dispatchOpponentShot}
-                  plusMinusMap={plusMinusMap}
-                  handleUndo={handleUndo}
-                  handleResetGame={handleResetGame}
-                  onDeleteEvent={handleDeleteEvent}
-                  onEditEvent={handleEditEvent}
-                  matchDate={matchDate}
-                  onUpdateMatchDate={handleUpdateMatchDate}
-                  matchType={matchType}
-                  onUpdateMatchType={handleUpdateMatchType}
-                  overrideTeamScore={overrideTeamScore}
-                  overrideOppScore={overrideOppScore}
-                  onSaveScoreOverride={handleSaveScoreOverride}
-                  onClearScoreOverride={handleClearScoreOverride}
+          {/* Routes */}
+          <Routes>
+            <Route
+              path="/"
+              element={
+                IS_PUBLIC_MODE ? (
+                  <Navigate to="/trends" replace />
+                ) : (
+                  <LiveGame
+                    gameSession={gameSession}
+                    setGameSession={setGameSession}
+                    matchId={currentMatchId}
+                    setMatchId={setCurrentMatchId}
+                    onStartNewMatchSession={handleStartNewMatchSession}
+                    events={events}
+                    setEvents={setEvents}
+                    masterRoster={masterRoster}
+                    setMasterRoster={updateMasterRoster}
+                    roster={activeRoster}
+                    setRoster={updateActiveRoster}
+                    onCourtPlayerNums={onCourtPlayerNums}
+                    setOnCourtPlayerNums={updateOnCourtPlayerNums}
+                    handleSwapSubstitution={handleSwapSubstitution}
+                    selectedPlayer={selectedPlayer}
+                    setSelectedPlayer={setSelectedPlayer}
+                    selectedZoneKey={selectedZoneKey}
+                    setSelectedZoneKey={setSelectedZoneKey}
+                    currentQuarter={currentQuarter}
+                    setCurrentQuarter={setCurrentQuarter}
+                    showRosterModal={showRosterModal}
+                    setShowRosterModal={setShowRosterModal}
+                    showSessionModal={showSessionModal}
+                    setShowSessionModal={setShowSessionModal}
+                    dispatchAction={dispatchAction}
+                    dispatchMultipleActions={dispatchMultipleActions}
+                    dispatchOpponentScore={dispatchOpponentScore}
+                    dispatchOpponentShot={dispatchOpponentShot}
+                    plusMinusMap={plusMinusMap}
+                    handleUndo={handleUndo}
+                    handleResetGame={handleResetGame}
+                    onDeleteEvent={handleDeleteEvent}
+                    onEditEvent={handleEditEvent}
+                    matchDate={matchDate}
+                    onUpdateMatchDate={handleUpdateMatchDate}
+                    matchType={matchType}
+                    onUpdateMatchType={handleUpdateMatchType}
+                    overrideTeamScore={overrideTeamScore}
+                    overrideOppScore={overrideOppScore}
+                    onSaveScoreOverride={handleSaveScoreOverride}
+                    onClearScoreOverride={handleClearScoreOverride}
+                  />
+                )
+              }
+            />
+            <Route
+              path="/archive"
+              element={
+                <Archive 
+                  showToast={showToast} 
+                  onResumeMatch={IS_ADMIN_MODE ? handleResumeMatchSession : undefined} 
                 />
-              )
-            }
-          />
-          <Route
-            path="/archive"
-            element={
-              <Archive 
-                showToast={showToast} 
-                onResumeMatch={IS_ADMIN_MODE ? handleResumeMatchSession : undefined} 
-              />
-            }
-          />
-          <Route
-            path="/trends"
-            element={<SeasonTrends showToast={showToast} />}
-          />
-          <Route
-            path="/bba-analytics"
-            element={<SeasonTrends showToast={showToast} />}
-          />
-          <Route
-            path="/league-hub"
-            element={<LeagueHub showToast={showToast} />}
-          />
-          <Route
-            path="/opponent-scout"
-            element={<LeagueHub showToast={showToast} />}
-          />
-          <Route
-            path="*"
-            element={<Navigate to={IS_PUBLIC_MODE ? '/trends' : '/'} replace />}
-          />
-        </Routes>
-      </div>
-    </BrowserRouter>
+              }
+            />
+            <Route
+              path="/trends"
+              element={<SeasonTrends showToast={showToast} />}
+            />
+            <Route
+              path="/bba-analytics"
+              element={<SeasonTrends showToast={showToast} />}
+            />
+            <Route
+              path="/league-hub"
+              element={<LeagueHub showToast={showToast} />}
+            />
+            <Route
+              path="/opponent-scout"
+              element={<LeagueHub showToast={showToast} />}
+            />
+            <Route
+              path="*"
+              element={<Navigate to={IS_PUBLIC_MODE ? '/trends' : '/'} replace />}
+            />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </AdminAuthGate>
   );
 }

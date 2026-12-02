@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { 
   LayoutDashboard, Archive as ArchiveIcon, TrendingUp, Trophy,
-  WifiOff, Edit3, Settings, Shield, Languages, Upload, Play 
+  WifiOff, Edit3, Settings, Shield, Languages, Upload, Play, LogOut 
 } from 'lucide-react';
 import bbaLogo from '../assets/bba-logo.png';
 import { useLanguage } from '../context/LanguageContext';
 import { IS_ADMIN_MODE } from '../config/appMode';
+import { supabase } from '../services/supabase';
 
 export default function Navbar({
   isOnline,
@@ -18,6 +19,19 @@ export default function Navbar({
 }) {
   const isAdmin = IS_ADMIN_MODE;
   const { language, setLanguage, t } = useLanguage();
+  const [signingOut, setSigningOut] = useState(false);
+
+  const handleSignOut = async () => {
+    if (!isAdmin || signingOut) return;
+    setSigningOut(true);
+    try {
+      await supabase.auth.signOut();
+    } catch (err) {
+      console.warn('[Auth] Sign out error:', err);
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   return (
     <header className="bg-[#022D32] text-white flex-none w-full shadow-lg z-30 select-none border-b-4 border-[#0CA17A]">
@@ -205,6 +219,20 @@ export default function Navbar({
                 <span className="hidden sm:inline">{t('coach')}</span>
               </span>
             </div>
+          )}
+
+          {/* Admin-only Sign Out Button */}
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              disabled={signingOut}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold rounded-lg bg-[#011C20] text-rose-200 hover:text-white hover:bg-rose-500/20 border border-rose-400/30 hover:border-rose-400/60 transition-colors cursor-pointer disabled:opacity-60"
+              title={language === 'it' ? 'Esci dall’area coach' : 'Sign out of coach workspace'}
+            >
+              <LogOut className="w-3.5 h-3.5 flex-none" />
+              <span className="hidden sm:inline">{language === 'it' ? 'Esci' : 'Sign Out'}</span>
+            </button>
           )}
         </div>
       </div>
