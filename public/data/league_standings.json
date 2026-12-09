@@ -5,13 +5,13 @@
     "position": "1",
     "logo": "",
     "stats": {
-      "playedMatches": 6,
-      "wonMatches": 5,
+      "playedMatches": 7,
+      "wonMatches": 6,
       "lostMatches": 1,
-      "pointsPerGame": 57,
-      "opponentsPointsPerGame": 52.666668
+      "pointsPerGame": 60.285713,
+      "opponentsPointsPerGame": 54.857143
     },
-    "continuityPct": 0
+    "continuityPct": 79
   },
   {
     "fid": "209329",
@@ -19,18 +19,32 @@
     "position": "2",
     "logo": "",
     "stats": {
-      "playedMatches": 6,
-      "wonMatches": 5,
+      "playedMatches": 7,
+      "wonMatches": 6,
       "lostMatches": 1,
-      "pointsPerGame": 72.166664,
-      "opponentsPointsPerGame": 57.166668
+      "pointsPerGame": 71,
+      "opponentsPointsPerGame": 56.57143
+    },
+    "continuityPct": 0
+  },
+  {
+    "fid": "211630",
+    "name": "GG MONTORO ",
+    "position": "3",
+    "logo": "",
+    "stats": {
+      "playedMatches": 6,
+      "wonMatches": 4,
+      "lostMatches": 2,
+      "pointsPerGame": 73.166664,
+      "opponentsPointsPerGame": 61.833332
     },
     "continuityPct": 0
   },
   {
     "fid": "207455",
     "name": "ADEMI PELLE SOLOFRA",
-    "position": "3",
+    "position": "4",
     "logo": "",
     "stats": {
       "playedMatches": 6,
@@ -39,21 +53,7 @@
       "pointsPerGame": 65.833336,
       "opponentsPointsPerGame": 56
     },
-    "continuityPct": 0
-  },
-  {
-    "fid": "211630",
-    "name": "GG MONTORO ",
-    "position": "4",
-    "logo": "",
-    "stats": {
-      "playedMatches": 5,
-      "wonMatches": 3,
-      "lostMatches": 2,
-      "pointsPerGame": 71.2,
-      "opponentsPointsPerGame": 65.6
-    },
-    "continuityPct": 0
+    "continuityPct": 13
   },
   {
     "fid": "207456",
@@ -61,13 +61,13 @@
     "position": "5",
     "logo": "",
     "stats": {
-      "playedMatches": 5,
+      "playedMatches": 6,
       "wonMatches": 3,
-      "lostMatches": 2,
-      "pointsPerGame": 64.8,
-      "opponentsPointsPerGame": 66.2
+      "lostMatches": 3,
+      "pointsPerGame": 62.833332,
+      "opponentsPointsPerGame": 65.833336
     },
-    "continuityPct": 0
+    "continuityPct": 40
   },
   {
     "fid": "211634",
@@ -75,11 +75,11 @@
     "position": "6",
     "logo": "",
     "stats": {
-      "playedMatches": 5,
+      "playedMatches": 6,
       "wonMatches": 2,
-      "lostMatches": 3,
-      "pointsPerGame": 57.6,
-      "opponentsPointsPerGame": 63.4
+      "lostMatches": 4,
+      "pointsPerGame": 59.333332,
+      "opponentsPointsPerGame": 66.166664
     },
     "continuityPct": 0
   },
@@ -95,12 +95,26 @@
       "pointsPerGame": 62.6,
       "opponentsPointsPerGame": 61.6
     },
-    "continuityPct": 0
+    "continuityPct": 47
+  },
+  {
+    "fid": "211179",
+    "name": "G.S. MINORI PALLACANESTRO",
+    "position": "8",
+    "logo": "",
+    "stats": {
+      "playedMatches": 6,
+      "wonMatches": 2,
+      "lostMatches": 4,
+      "pointsPerGame": 57.666668,
+      "opponentsPointsPerGame": 57.333332
+    },
+    "continuityPct": 88
   },
   {
     "fid": "211635",
     "name": "CITTADELLA DELLO SPORT",
-    "position": "8",
+    "position": "9",
     "logo": "",
     "stats": {
       "playedMatches": 5,
@@ -112,30 +126,16 @@
     "continuityPct": 0
   },
   {
-    "fid": "211179",
-    "name": "G.S. MINORI PALLACANESTRO",
-    "position": "9",
-    "logo": "",
-    "stats": {
-      "playedMatches": 5,
-      "wonMatches": 1,
-      "lostMatches": 4,
-      "pointsPerGame": 57.8,
-      "opponentsPointsPerGame": 59
-    },
-    "continuityPct": 0
-  },
-  {
     "fid": "206399",
     "name": "EZ CRYSTAL BK CAPACCIO PAESTUM",
     "position": "10",
     "logo": "",
     "stats": {
-      "playedMatches": 5,
+      "playedMatches": 6,
       "wonMatches": 1,
-      "lostMatches": 4,
-      "pointsPerGame": 51.8,
-      "opponentsPointsPerGame": 64.4
+      "lostMatches": 5,
+      "pointsPerGame": 51.333332,
+      "opponentsPointsPerGame": 63.166668
     },
     "continuityPct": 0
   },
@@ -145,11 +145,11 @@
     "position": "11",
     "logo": "",
     "stats": {
-      "playedMatches": 5,
+      "playedMatches": 6,
       "wonMatches": 1,
-      "lostMatches": 4,
-      "pointsPerGame": 48.6,
-      "opponentsPointsPerGame": 66.8
+      "lostMatches": 5,
+      "pointsPerGame": 47.666668,
+      "opponentsPointsPerGame": 69.5
     },
     "continuityPct": 0
   }
